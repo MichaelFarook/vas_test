@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: MichaelFarook/infra/.github/workflows/ci.yml@main
+
+  # Give the ruleset a stable check name independent of nested workflow names.
+  required:
+    name: Repository checks
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions: {}
+    steps:
+      - run: test "${{ needs.check.result }}" = success

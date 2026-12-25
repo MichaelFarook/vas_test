@@ -1,0 +1,24 @@
+# Local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local AI tool state (keep shared project configuration tracked)
+.claude/settings.local.json
+.codex/auth.json
+.codex/history.jsonl
+.codex/sessions/
+.codex/log/
+.codex/*.sqlite*
+
+# OS files and logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Common local dependencies
+node_modules/
+.venv/
+__pycache__/
