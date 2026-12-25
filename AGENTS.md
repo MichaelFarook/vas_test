@@ -1,4 +1,4 @@
-# Working on <project_name>
+# Working on vas_test
 
 Read README.md for the project goal and setup.
 
